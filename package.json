@@ -1,0 +1,22 @@
+{
+	"name": "cf-workers-bug-repro",
+	"version": "0.0.0",
+	"private": true,
+	"scripts": {
+		"deploy": "wrangler deploy",
+		"dev": "wrangler dev",
+		"start": "wrangler dev",
+		"test": "vitest",
+		"cf-typegen": "wrangler types",
+		"test-passing": "ARRAY_LENGTH=100 vitest run",
+		"test-failing": "ARRAY_LENGTH=64000 vitest run",
+		"test-silently-failing": "ARRAY_LENGTH=128000 vitest run"
+	},
+	"devDependencies": {
+		"@cloudflare/vitest-pool-workers": "^0.8.19",
+		"typescript": "^5.5.2",
+		"vitest": "~3.2.0",
+		"wrangler": "^4.24.3",
+		"@types/node": "^20.11.0"
+	}
+}
